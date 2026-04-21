@@ -1,0 +1,26 @@
+#!/bin/bash
+set -e
+
+SRC_DIR=~/src/fancy_tools
+
+if [ ! -d "$SRC_DIR" ]; then
+    echo "Erreur : $SRC_DIR introuvable. Lancez d'abord install.sh"
+    exit 1
+fi
+
+cd "$SRC_DIR"
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [ "$BRANCH" != "main" ]; then
+    echo "Passage sur la branche main..."
+    git checkout main
+fi
+
+echo "Récupération des mises à jour..."
+git pull origin main
+
+cp "$SRC_DIR/bin/updateFancyTools" ~/bin/updateFancyTools
+chmod +x ~/bin/updateFancyTools
+echo "updateFancyTools mis à jour dans ~/bin"
+
+echo "Mise à jour terminée !"
